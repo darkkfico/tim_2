@@ -17,6 +17,9 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('role', ['investor', 'admin'])->default('investor');
+            $table->boolean('is_anonymous')->default(false);
+            $table->enum('locale', ['mk', 'en'])->default('en');
             $table->rememberToken();
             $table->timestamps();
         });
