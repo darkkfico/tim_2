@@ -1,0 +1,686 @@
+/* ==========================================================================
+   REM Real Estate Management — Service V: Long-Term Rent Management (sv5.blade.php)
+   ========================================================================== */
+
+:root {
+    --rem-cream: #FAF6EE;
+    --rem-dark-bg: #0D0F13;
+    --rem-charcoal-btn: #3E4752;
+    --rem-charcoal-hover: #2E353E;
+    --rem-taupe: #9C8A6E;
+    --rem-gold-label: #B48A3C;
+    --rem-ink: #141619;
+    --rem-muted: #6C7077;
+    --rem-line-cream: #DCD5C9;
+    --rem-line-dark: rgba(255, 255, 255, 0.14);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.rem-sv5-body {
+    margin: 0;
+    background-color: var(--rem-cream);
+    color: var(--rem-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.rem-sv5-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.rem-sv5-container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   1. Header & Hero (servise5.jpg)
+   -------------------------------------------------------------------------- */
+.rem-sv5-hero {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center 45%;
+    color: #FFFFFF;
+}
+
+.rem-sv5-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 24, 29, 0.88) 0%,
+        rgba(26, 30, 36, 0.56) 50%,
+        rgba(20, 24, 29, 0.74) 100%
+    );
+    pointer-events: none;
+}
+
+.rem-sv5-navbar {
+    position: relative;
+    z-index: 20;
+    padding: 1.25rem 0;
+}
+
+.rem-sv5-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.rem-sv5-logo {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.rem-sv5-logo-main {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    color: #FFFFFF;
+}
+
+.rem-sv5-logo-sub {
+    font-size: 0.43rem;
+    letter-spacing: 0.18em;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+}
+
+.rem-sv5-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.1rem;
+}
+
+.rem-sv5-nav-link {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.2s ease;
+    padding-bottom: 0.2rem;
+}
+
+.rem-sv5-nav-link:hover,
+.rem-sv5-nav-link.is-active {
+    color: #FFFFFF;
+}
+
+.rem-sv5-nav-link.is-active {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.rem-sv5-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.rem-sv5-lang {
+    position: relative;
+}
+
+.rem-sv5-lang-btn {
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+}
+
+.rem-sv5-caret {
+    font-size: 0.6rem;
+}
+
+.rem-sv5-lang-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    min-width: 96px;
+    background: #1B2026;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem 0;
+    display: none;
+    z-index: 30;
+}
+
+.rem-sv5-lang-menu.is-open {
+    display: block;
+}
+
+.rem-sv5-lang-menu button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.75rem;
+    padding: 0.45rem 0.85rem;
+}
+
+.rem-sv5-lang-menu button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+}
+
+.rem-sv5-btn-glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.35rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rem-sv5-btn-glass:hover {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.rem-sv5-mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: 0;
+    padding: 4px;
+}
+
+.rem-sv5-mobile-toggle span {
+    width: 22px;
+    height: 1.5px;
+    background: #FFFFFF;
+}
+
+.rem-sv5-hero-content {
+    position: relative;
+    z-index: 10;
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+}
+
+.rem-sv5-eyebrow {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rem-taupe);
+    margin: 0 0 0.75rem;
+}
+
+.rem-sv5-eyebrow--light {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.rem-sv5-eyebrow--gold {
+    color: var(--rem-gold-label);
+}
+
+.rem-sv5-eyebrow--muted {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.rem-sv5-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4vw, 3.1rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 520px;
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Service Overview & What It Includes (servise5.jpg)
+   -------------------------------------------------------------------------- */
+.rem-sv5-overview {
+    padding: 5.5rem 0 6rem;
+    background-color: var(--rem-cream);
+}
+
+.rem-sv5-overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 5rem;
+    align-items: start;
+}
+
+.rem-sv5-service-lead {
+    font-size: 1rem;
+    line-height: 1.62;
+    color: #24272B;
+    max-width: 540px;
+    margin: 0 0 2.5rem;
+}
+
+.rem-sv5-room-wrap {
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 16 / 10.5;
+    overflow: hidden;
+    background-color: #E7E1D6;
+}
+
+.rem-sv5-room-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+}
+
+.rem-sv5-room-wrap:hover .rem-sv5-room-img {
+    transform: scale(1.02);
+}
+
+.rem-sv5-includes-list {
+    list-style: none;
+    margin: 1.25rem 0 2.75rem;
+    padding: 0;
+    border-top: 1px solid var(--rem-line-cream);
+}
+
+.rem-sv5-includes-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rem-line-cream);
+    font-size: 0.85rem;
+    color: #26292E;
+}
+
+.rem-sv5-dash {
+    color: var(--rem-taupe);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.rem-sv5-btn-charcoal {
+    background-color: var(--rem-charcoal-btn);
+    color: #FFFFFF;
+    border: 0;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    transition: background-color 0.2s ease;
+}
+
+.rem-sv5-btn-charcoal:hover {
+    background-color: var(--rem-charcoal-hover);
+}
+
+/* --------------------------------------------------------------------------
+   3. Benefits Band & Steps Band (service5 2.png)
+   -------------------------------------------------------------------------- */
+.rem-sv5-benefits {
+    background-color: var(--rem-dark-bg);
+    color: #FFFFFF;
+    padding: 5.5rem 0;
+}
+
+.rem-sv5-three-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
+}
+
+.rem-sv5-benefit-title {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #FFFFFF;
+    margin: 0 0 0.6rem;
+}
+
+.rem-sv5-benefit-copy {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.56);
+    margin: 0;
+}
+
+.rem-sv5-steps {
+    background-color: var(--rem-cream);
+    color: var(--rem-ink);
+    padding: 5.5rem 0;
+}
+
+.rem-sv5-step-item {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rem-line-cream);
+}
+
+.rem-sv5-step-title {
+    font-family: var(--font-display);
+    font-size: 1.38rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--rem-ink);
+    margin: 0 0 0.55rem;
+}
+
+.rem-sv5-step-copy {
+    font-size: 0.76rem;
+    color: var(--rem-muted);
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Request Service Form + Watermark "m" (service5 2.png)
+   -------------------------------------------------------------------------- */
+.rem-sv5-request {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--rem-dark-bg);
+    color: #FFFFFF;
+    padding: 6rem 0 5.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rem-sv5-watermark {
+    position: absolute;
+    left: 2.5%;
+    bottom: -140px;
+    font-family: var(--font-display);
+    font-size: clamp(24rem, 36vw, 38rem);
+    font-weight: 200;
+    line-height: 0.8;
+    color: rgba(255, 255, 255, 0.045);
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.rem-sv5-request-grid {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 4rem;
+    align-items: start;
+}
+
+.rem-sv5-request-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    max-width: 430px;
+    margin: 0;
+}
+
+.rem-sv5-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.55rem;
+}
+
+.rem-sv5-input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rem-line-dark);
+    padding: 0.65rem 0;
+    font-size: 0.8rem;
+    color: #FFFFFF;
+    font-family: inherit;
+    transition: border-color 0.2s ease;
+}
+
+.rem-sv5-input::placeholder {
+    color: rgba(255, 255, 255, 0.52);
+}
+
+.rem-sv5-input:focus {
+    outline: none;
+    border-bottom-color: rgba(255, 255, 255, 0.65);
+}
+
+.rem-sv5-input--preselected {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.rem-sv5-textarea {
+    resize: vertical;
+    min-height: 46px;
+}
+
+.rem-sv5-submit-wrap {
+    padding-top: 0.5rem;
+}
+
+.rem-sv5-btn-submit {
+    background-color: var(--rem-charcoal-btn);
+    color: #FFFFFF;
+    border: 0;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    transition: background-color 0.2s ease;
+}
+
+.rem-sv5-btn-submit:hover {
+    background-color: var(--rem-charcoal-hover);
+}
+
+.rem-sv5-feedback {
+    font-size: 0.8rem;
+    color: #D4B475;
+    margin: 0;
+}
+
+.rem-sv5-alert {
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.8rem;
+}
+
+.rem-sv5-alert--success {
+    background: rgba(180, 138, 60, 0.14);
+    border: 1px solid rgba(180, 138, 60, 0.45);
+    color: #F3E4C3;
+}
+
+.rem-sv5-alert--error {
+    background: rgba(220, 38, 38, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #FECACA;
+}
+
+.rem-sv5-alert ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. Footer (norma;l_2.png)
+   -------------------------------------------------------------------------- */
+.rem-sv5-footer {
+    background-color: var(--rem-dark-bg);
+    color: #FFFFFF;
+    padding: 4.5rem 0 2.5rem;
+}
+
+.rem-sv5-footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr 1.1fr;
+    gap: 2.5rem;
+    padding-bottom: 4rem;
+}
+
+.rem-sv5-footer-tagline {
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.62);
+    max-width: 265px;
+    margin: 1.15rem 0 0;
+}
+
+.rem-sv5-footer-heading {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 0 1.1rem;
+}
+
+.rem-sv5-footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.rem-sv5-footer-list a:hover {
+    color: #FFFFFF;
+}
+
+.rem-sv5-footer-bottom {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.rem-sv5-footer-bottom a {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+/* --------------------------------------------------------------------------
+   6. Reveal Animation & Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 1024px) {
+    .rem-sv5-overview-grid,
+    .rem-sv5-request-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .rem-sv5-three-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rem-sv5-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .rem-sv5-container {
+        padding: 0 1.35rem;
+    }
+
+    .rem-sv5-mobile-toggle {
+        display: flex;
+    }
+
+    .rem-sv5-nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #181D23;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.25rem 1.5rem;
+        gap: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .rem-sv5-nav-links.is-open {
+        display: flex;
+    }
+
+    .rem-sv5-three-grid,
+    .rem-sv5-footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rem-sv5-watermark {
+        font-size: 20rem;
+        bottom: -80px;
+    }
+}

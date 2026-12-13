@@ -1,0 +1,698 @@
+/* ==========================================================================
+   REM Real Estate Management — Pricing Page (pricing.blade.php)
+   ========================================================================== */
+
+:root {
+    --rem-cream: #FAF6EE;
+    --rem-card-bg: #F2ECE1;
+    --rem-dark-bg: #0D0F13;
+    --rem-charcoal-btn: #3E4752;
+    --rem-charcoal-hover: #2E353E;
+    --rem-taupe: #9C8A6E;
+    --rem-ink: #141619;
+    --rem-muted: #6C7077;
+    --rem-line-card: #E2DACB;
+    --rem-line-faq: rgba(255, 255, 255, 0.14);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.rem-prc-body {
+    margin: 0;
+    background-color: var(--rem-cream);
+    color: var(--rem-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.rem-prc-container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   1. Header & Hero (pricing1.jpg)
+   -------------------------------------------------------------------------- */
+.rem-prc-hero {
+    position: relative;
+    min-height: 395px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center 45%;
+    color: #FFFFFF;
+}
+
+.rem-prc-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(17, 20, 24, 0.88) 0%,
+        rgba(22, 26, 31, 0.62) 55%,
+        rgba(17, 20, 24, 0.78) 100%
+    );
+    pointer-events: none;
+}
+
+.rem-prc-navbar {
+    position: relative;
+    z-index: 20;
+    padding: 1.25rem 0;
+}
+
+.rem-prc-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.rem-prc-logo {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.rem-prc-logo-main {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    color: #FFFFFF;
+}
+
+.rem-prc-logo-sub {
+    font-size: 0.43rem;
+    letter-spacing: 0.18em;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+}
+
+.rem-prc-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.1rem;
+}
+
+.rem-prc-nav-link {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.2s ease;
+    padding-bottom: 0.2rem;
+}
+
+.rem-prc-nav-link:hover,
+.rem-prc-nav-link.is-active {
+    color: #FFFFFF;
+}
+
+.rem-prc-nav-link.is-active {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.rem-prc-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.rem-prc-lang {
+    position: relative;
+}
+
+.rem-prc-lang-btn {
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+}
+
+.rem-prc-caret {
+    font-size: 0.6rem;
+}
+
+.rem-prc-lang-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    min-width: 96px;
+    background: #1B2026;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem 0;
+    display: none;
+    z-index: 30;
+}
+
+.rem-prc-lang-menu.is-open {
+    display: block;
+}
+
+.rem-prc-lang-menu button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.75rem;
+    padding: 0.45rem 0.85rem;
+}
+
+.rem-prc-lang-menu button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+}
+
+.rem-prc-btn-glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.35rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rem-prc-btn-glass:hover {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.rem-prc-mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: 0;
+    padding: 4px;
+}
+
+.rem-prc-mobile-toggle span {
+    width: 22px;
+    height: 1.5px;
+    background: #FFFFFF;
+}
+
+.rem-prc-hero-content {
+    position: relative;
+    z-index: 10;
+    padding-top: 1.5rem;
+    padding-bottom: 3.75rem;
+}
+
+.rem-prc-eyebrow {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rem-taupe);
+    margin: 0 0 0.75rem;
+}
+
+.rem-prc-eyebrow--light {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.rem-prc-eyebrow--muted {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.rem-prc-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 4vw, 3.1rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 540px;
+    margin: 0 0 0.85rem;
+}
+
+.rem-prc-hero-sub {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Pricing Cards (pricing1.jpg, pricing2.png)
+   -------------------------------------------------------------------------- */
+.rem-prc-plans-section {
+    padding: 5.5rem 0 6rem;
+    background-color: var(--rem-cream);
+}
+
+.rem-prc-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+}
+
+.rem-prc-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+}
+
+.rem-prc-row-gap {
+    margin-top: 2.5rem;
+}
+
+.rem-prc-card {
+    background-color: var(--rem-card-bg);
+    padding: 2.5rem 2.25rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rem-prc-card--compact {
+    padding: 2.25rem 1.75rem 2rem;
+}
+
+.rem-prc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(20, 22, 25, 0.06);
+}
+
+.rem-prc-card-title {
+    font-family: var(--font-display);
+    font-size: 1.42rem;
+    font-weight: 400;
+    line-height: 1.24;
+    color: var(--rem-ink);
+    margin: 0 0 1.35rem;
+}
+
+.rem-prc-card-title--sm {
+    font-size: 1.25rem;
+    min-height: 3.1rem;
+}
+
+.rem-prc-price {
+    font-family: var(--font-display);
+    font-size: 2.15rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--rem-ink);
+    margin-bottom: 0.45rem;
+}
+
+.rem-prc-price--sm {
+    font-size: 1.85rem;
+}
+
+.rem-prc-unit {
+    font-size: 0.72rem;
+    color: var(--rem-muted);
+    margin-bottom: 1.65rem;
+}
+
+.rem-prc-features {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border-top: 1px solid var(--rem-line-card);
+}
+
+.rem-prc-features li {
+    padding: 0.72rem 0;
+    border-bottom: 1px solid var(--rem-line-card);
+    font-size: 0.76rem;
+    color: #2B2E33;
+}
+
+.rem-prc-footnote {
+    font-size: 0.68rem;
+    line-height: 1.5;
+    color: var(--rem-muted);
+    margin: 0 0 2rem;
+}
+
+.rem-prc-card-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.rem-prc-btn-choose {
+    background-color: var(--rem-charcoal-btn);
+    color: #FFFFFF;
+    border: 0;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.85rem;
+    transition: background-color 0.2s ease;
+}
+
+.rem-prc-btn-choose:hover {
+    background-color: var(--rem-charcoal-hover);
+}
+
+.rem-prc-btn-choose--full {
+    width: 100%;
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   3. Pricing FAQ (pricing3.jpg)
+   -------------------------------------------------------------------------- */
+.rem-prc-faq {
+    background-color: var(--rem-dark-bg);
+    color: #FFFFFF;
+    padding: 5.5rem 0;
+}
+
+.rem-prc-faq-inner {
+    max-width: 1040px;
+}
+
+.rem-prc-faq-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 2.75rem;
+}
+
+.rem-prc-faq-list {
+    border-top: 1px solid var(--rem-line-faq);
+}
+
+.rem-prc-faq-item {
+    padding: 1.45rem 0;
+    border-bottom: 1px solid var(--rem-line-faq);
+}
+
+.rem-prc-faq-q {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+    color: #FFFFFF;
+    margin: 0 0 0.45rem;
+}
+
+.rem-prc-faq-a {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Bespoke Pricing Proposal Banner (pricing3.jpg)
+   -------------------------------------------------------------------------- */
+.rem-prc-bespoke {
+    position: relative;
+    background-image: url('https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    color: #FFFFFF;
+    padding: 5.5rem 0;
+}
+
+.rem-prc-bespoke-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(15, 19, 25, 0.86) 0%,
+        rgba(20, 25, 32, 0.68) 60%,
+        rgba(15, 19, 25, 0.82) 100%
+    );
+    pointer-events: none;
+}
+
+.rem-prc-bespoke-grid {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.65fr);
+    gap: 3rem;
+    align-items: center;
+}
+
+.rem-prc-bespoke-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    max-width: 520px;
+    margin: 0 0 1rem;
+}
+
+.rem-prc-bespoke-copy {
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 480px;
+    margin: 0 0 2.5rem;
+}
+
+.rem-prc-bespoke-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.rem-prc-bespoke-card {
+    background: rgba(23, 29, 38, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 2rem 1.85rem;
+}
+
+.rem-prc-proposal-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0 0 1rem;
+}
+
+.rem-prc-selected-badge {
+    font-size: 0.74rem;
+    color: #E5C687;
+    margin: 0 0 1rem;
+}
+
+.rem-prc-btn-proposal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: #4A5462;
+    color: #FFFFFF;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.5rem;
+    margin-bottom: 1.45rem;
+    transition: background-color 0.2s ease;
+}
+
+.rem-prc-btn-proposal:hover {
+    background-color: #5A6677;
+}
+
+.rem-prc-phone-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.rem-prc-phone-caption {
+    font-size: 0.66rem;
+    color: rgba(255, 255, 255, 0.58);
+}
+
+.rem-prc-phone-link {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   5. Footer (pricing4.png)
+   -------------------------------------------------------------------------- */
+.rem-prc-footer {
+    background-color: var(--rem-dark-bg);
+    color: #FFFFFF;
+    padding: 4.5rem 0 2.5rem;
+}
+
+.rem-prc-footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr 1.1fr;
+    gap: 2.5rem;
+    padding-bottom: 4rem;
+}
+
+.rem-prc-footer-tagline {
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.62);
+    max-width: 265px;
+    margin: 1.15rem 0 0;
+}
+
+.rem-prc-footer-heading {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 0 1.1rem;
+}
+
+.rem-prc-footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.rem-prc-footer-list a:hover {
+    color: #FFFFFF;
+}
+
+.rem-prc-footer-bottom {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.rem-prc-footer-bottom a {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+/* --------------------------------------------------------------------------
+   6. Reveal Animation & Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 1120px) {
+    .rem-prc-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1024px) {
+    .rem-prc-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rem-prc-bespoke-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rem-prc-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .rem-prc-container {
+        padding: 0 1.35rem;
+    }
+
+    .rem-prc-mobile-toggle {
+        display: flex;
+    }
+
+    .rem-prc-nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #181D23;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.25rem 1.5rem;
+        gap: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .rem-prc-nav-links.is-open {
+        display: flex;
+    }
+
+    .rem-prc-grid-3,
+    .rem-prc-grid-4,
+    .rem-prc-footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
