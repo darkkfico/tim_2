@@ -238,11 +238,13 @@ export default function App() {
   const [categories, setCategories] = useState<InvestmentCategory[]>(MOCK_CATEGORIES);
   const [projects, setProjects] = useState<Project[]>(MOCK_PROJECTS);
   const [allocations, setAllocations] = useState<Record<number, number>>({
-    1: 40,
-    2: 30,
-    3: 20,
-    4: 10,
-  });
+  1: 30,
+  2: 20,
+  3: 20,
+  4: 10,
+  5: 10,
+  6: 10,
+});
 
   // Login форма
   const [email, setEmail] = useState('admin@rem.mk');
@@ -384,11 +386,12 @@ export default function App() {
             >
               {() => (
                 <PlanScreen
-                  categories={categories}
-                  allocations={allocations}
-                  setAllocations={setAllocations}
-                  totalInvested={Number(user?.total_invested ?? 0)}
-                />
+  categories={categories}
+  allocations={allocations}
+  setAllocations={setAllocations}
+  totalInvested={Number(user?.total_invested ?? 0)}
+  onPlanSaved={(newCapital) => setUser((prev) => ({ ...prev, total_invested: newCapital }))}
+/>
               )}
             </Tab.Screen>
 
@@ -509,18 +512,25 @@ function PlanScreen({
   allocations,
   setAllocations,
   totalInvested,
+  onPlanSaved,
 }: {
   categories: InvestmentCategory[];
   allocations: Record<number, number>;
   setAllocations: React.Dispatch<React.SetStateAction<Record<number, number>>>;
   totalInvested: number;
+  onPlanSaved?: (newCapital: number) => void;
 }) {
   const [saving, setSaving] = useState(false);
-  const safeTotalInvested = Number(totalInvested ?? 0);
+  const [capitalInput, setCapitalInput] = useState(String(totalInvested || 45000));
 
+  const parsedCapital = Math.max(0, Number(capitalInput.replace(/[^0-9.]/g, '')) || 0);
   const totalPercent = Object.values(allocations).reduce((acc, v) => acc + Number(v ?? 0), 0);
 
   const handleSave = async () => {
+    if (parsedCapital <= 0) {
+      notify('Проверка', 'Внесете валиден износ на капитал поголем од €0.');
+      return;
+    }
     if (totalPercent !== 100) {
       notify('Проверка', `Вкупната распределба мора да биде 100% (моментално е ${totalPercent}%).`);
       return;
@@ -533,9 +543,13 @@ function PlanScreen({
       }));
       await apiFetch('/plans', {
         method: 'POST',
-        body: JSON.stringify({ allocations: payload }),
+        body: JSON.stringify({
+          total_capital_eur: parsedCapital,
+          allocations: payload,
+        }),
       });
-      notify('Зачувано', 'Вашиот инвестициски план е ажуриран во базата!');
+      onPlanSaved?.(parsedCapital);
+      notify('Зачувано', `Инвестицискиот план за €${parsedCapital.toLocaleString()} е ажуриран во базата!`);
     } catch (err: any) {
       notify('Грешка при зачувување', err?.message || 'Планот не успеа да се синхронизира со серверот.');
     } finally {
@@ -547,9 +561,21 @@ function PlanScreen({
     <SafeAreaView style={styles.screen}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <Text style={styles.headerTitle}>Инвестициски План</Text>
-        <Text style={styles.mutedText}>Прилагодете ја распределбата на вашиот капитал по сектори.</Text>
+        <Text style={styles.mutedText}>Внесете го вашиот капитал и прилагодете ја распределбата по сектори.</Text>
 
-        <View style={[styles.card, { marginTop: 16, borderColor: totalPercent === 100 ? '#10B981' : '#EF4444' }]}>
+        <View style={[styles.card, { marginTop: 16 }]}>
+          <Text style={styles.inputLabel}>Капитал за инвестирање (€ EUR)</Text>
+          <TextInput
+            style={[styles.input, { marginBottom: 0, fontSize: 18, fontWeight: '700' }]}
+            value={capitalInput}
+            onChangeText={setCapitalInput}
+            keyboardType="numeric"
+            placeholder="45000"
+            placeholderTextColor="#64748B"
+          />
+        </View>
+
+        <View style={[styles.card, { borderColor: totalPercent === 100 ? '#10B981' : '#EF4444' }]}>
           <View style={styles.cardHeader}>
             <Text style={styles.cardTitle}>Вкупна алокација</Text>
             <Text style={{ color: totalPercent === 100 ? '#10B981' : '#EF4444', fontWeight: '700', fontSize: 18 }}>
@@ -560,7 +586,7 @@ function PlanScreen({
 
         {categories.map((cat) => {
           const pct = Number(allocations[cat.id] ?? 0);
-          const amount = Math.round((safeTotalInvested * pct) / 100);
+          const amount = Math.round((parsedCapital * pct) / 100);
           return (
             <View key={cat.id} style={styles.card}>
               <View style={styles.cardHeader}>
