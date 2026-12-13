@@ -11,6 +11,7 @@ import {
   Alert,
   ActivityIndicator,
   StatusBar,
+  Platform,
 } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -34,8 +35,45 @@ import {
 // ==========================================
 // 1. КОНФИГУРАЦИЈА ЗА ПОВРЗУВАЊЕ СО LARAVEL API
 // ==========================================
-const API_BASE_URL = 'http://192.168.1.234:8000/api';
+const API_BASE_URL =
+  Platform.OS === 'web'
+    ? 'http://127.0.0.1:8000/api'
+    : 'http://192.168.1.234:8000/api';
+
 const USE_DEMO_FALLBACK = false;
+
+// Универзален storage (localStorage на веб, SecureStore на телефон)
+const tokenStorage = {
+  async get(): Promise<string | null> {
+    if (Platform.OS === 'web') {
+      return typeof window !== 'undefined' ? window.localStorage.getItem('rem_token') : null;
+    }
+    return SecureStore.getItemAsync('rem_token');
+  },
+  async set(value: string): Promise<void> {
+    if (Platform.OS === 'web') {
+      if (typeof window !== 'undefined') window.localStorage.setItem('rem_token', value);
+      return;
+    }
+    await SecureStore.setItemAsync('rem_token', value);
+  },
+  async remove(): Promise<void> {
+    if (Platform.OS === 'web') {
+      if (typeof window !== 'undefined') window.localStorage.removeItem('rem_token');
+      return;
+    }
+    await SecureStore.deleteItemAsync('rem_token');
+  },
+};
+
+// Универзален alert (работи и на веб и на телефон)
+const notify = (title: string, message: string) => {
+  if (Platform.OS === 'web') {
+    window.alert(`${title}\n\n${message}`);
+  } else {
+    Alert.alert(title, message);
+  }
+};
 
 // ==========================================
 // 2. ТИПОВИ (УСОГЛАСЕНИ СО LARAVEL МОДЕЛИТЕ)
@@ -137,7 +175,7 @@ const MOCK_PROJECTS: Project[] = [
 // 4. API СЕРВИС
 // ==========================================
 async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-  const token = await SecureStore.getItemAsync('rem_token');
+  const token = await tokenStorage.get();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
 
@@ -217,7 +255,7 @@ export default function App() {
         method: 'POST',
         body: JSON.stringify({ email, password }),
       });
-      await SecureStore.setItemAsync('rem_token', data.token);
+      await tokenStorage.set(data.token);
       setUser((prev) => normalizeUser(prev, data.user));
       setIsLiveMode(true);
       setIsAuthenticated(true);
@@ -227,7 +265,7 @@ export default function App() {
         setIsLiveMode(false);
         setIsAuthenticated(true);
       } else {
-        Alert.alert('Грешка при најава', err?.message || 'Непозната грешка');
+        notify('Грешка при најава', err?.message || 'Непозната грешка');
       }
     } finally {
       setLoading(false);
@@ -264,7 +302,7 @@ export default function App() {
   };
 
   const handleLogout = async () => {
-    await SecureStore.deleteItemAsync('rem_token');
+    await tokenStorage.remove();
     setIsAuthenticated(false);
     setIsLiveMode(false);
   };
@@ -273,7 +311,7 @@ export default function App() {
     return (
       <SafeAreaView style={styles.loginContainer}>
         <StatusBar barStyle="light-content" />
-        <View style={styles.loginCard}>
+        <View style={[styles.loginCard, Platform.OS === 'web' && styles.webFrame]}>
           <View style={styles.brandBadge}>
             <Building2 color="#10B981" size={28} />
             <Text style={styles.brandName}>REM INVEST</Text>
@@ -315,72 +353,76 @@ export default function App() {
   }
 
   return (
-    <NavigationContainer>
-      <StatusBar barStyle="light-content" />
-      <Tab.Navigator
-        screenOptions={{
-          headerShown: false,
-          tabBarStyle: {
-            backgroundColor: '#0F172A',
-            borderTopColor: '#1E293B',
-            height: 64,
-            paddingBottom: 8,
-            paddingTop: 6,
-          },
-          tabBarActiveTintColor: '#10B981',
-          tabBarInactiveTintColor: '#64748B',
-        }}
-      >
-        <Tab.Screen
-          name="Почетна"
-          options={{ tabBarIcon: ({ color, size }) => <Home color={color} size={size} /> }}
-        >
-          {() => <DashboardScreen user={user} projects={projects} isLiveMode={isLiveMode} />}
-        </Tab.Screen>
+    <View style={styles.appOuter}>
+      <View style={[styles.appInner, Platform.OS === 'web' && styles.webAppContainer]}>
+        <NavigationContainer>
+          <StatusBar barStyle="light-content" />
+          <Tab.Navigator
+            screenOptions={{
+              headerShown: false,
+              tabBarStyle: {
+                backgroundColor: '#0F172A',
+                borderTopColor: '#1E293B',
+                height: 64,
+                paddingBottom: 8,
+                paddingTop: 6,
+              },
+              tabBarActiveTintColor: '#10B981',
+              tabBarInactiveTintColor: '#64748B',
+            }}
+          >
+            <Tab.Screen
+              name="Почетна"
+              options={{ tabBarIcon: ({ color, size }) => <Home color={color} size={size} /> }}
+            >
+              {() => <DashboardScreen user={user} projects={projects} isLiveMode={isLiveMode} />}
+            </Tab.Screen>
 
-        <Tab.Screen
-          name="План"
-          options={{ tabBarIcon: ({ color, size }) => <Sliders color={color} size={size} /> }}
-        >
-          {() => (
-            <PlanScreen
-              categories={categories}
-              allocations={allocations}
-              setAllocations={setAllocations}
-              totalInvested={Number(user?.total_invested ?? 0)}
-            />
-          )}
-        </Tab.Screen>
+            <Tab.Screen
+              name="План"
+              options={{ tabBarIcon: ({ color, size }) => <Sliders color={color} size={size} /> }}
+            >
+              {() => (
+                <PlanScreen
+                  categories={categories}
+                  allocations={allocations}
+                  setAllocations={setAllocations}
+                  totalInvested={Number(user?.total_invested ?? 0)}
+                />
+              )}
+            </Tab.Screen>
 
-        <Tab.Screen
-          name="Проекти"
-          options={{ tabBarIcon: ({ color, size }) => <Briefcase color={color} size={size} /> }}
-        >
-          {() => <ProjectsScreen projects={projects} />}
-        </Tab.Screen>
+            <Tab.Screen
+              name="Проекти"
+              options={{ tabBarIcon: ({ color, size }) => <Briefcase color={color} size={size} /> }}
+            >
+              {() => <ProjectsScreen projects={projects} />}
+            </Tab.Screen>
 
-        <Tab.Screen
-          name="Анализи"
-          options={{ tabBarIcon: ({ color, size }) => <BarChart3 color={color} size={size} /> }}
-        >
-          {() => <AnalyticsScreen user={user} categories={categories} allocations={allocations} />}
-        </Tab.Screen>
+            <Tab.Screen
+              name="Анализи"
+              options={{ tabBarIcon: ({ color, size }) => <BarChart3 color={color} size={size} /> }}
+            >
+              {() => <AnalyticsScreen user={user} categories={categories} allocations={allocations} />}
+            </Tab.Screen>
 
-        <Tab.Screen
-          name="Профил"
-          options={{ tabBarIcon: ({ color, size }) => <User color={color} size={size} /> }}
-        >
-          {() => (
-            <ProfileScreen
-              user={user}
-              setUser={setUser}
-              isLiveMode={isLiveMode}
-              onLogout={handleLogout}
-            />
-          )}
-        </Tab.Screen>
-      </Tab.Navigator>
-    </NavigationContainer>
+            <Tab.Screen
+              name="Профил"
+              options={{ tabBarIcon: ({ color, size }) => <User color={color} size={size} /> }}
+            >
+              {() => (
+                <ProfileScreen
+                  user={user}
+                  setUser={setUser}
+                  isLiveMode={isLiveMode}
+                  onLogout={handleLogout}
+                />
+              )}
+            </Tab.Screen>
+          </Tab.Navigator>
+        </NavigationContainer>
+      </View>
+    </View>
   );
 }
 
@@ -480,7 +522,7 @@ function PlanScreen({
 
   const handleSave = async () => {
     if (totalPercent !== 100) {
-      Alert.alert('Проверка', `Вкупната распределба мора да биде 100% (моментално е ${totalPercent}%).`);
+      notify('Проверка', `Вкупната распределба мора да биде 100% (моментално е ${totalPercent}%).`);
       return;
     }
     setSaving(true);
@@ -493,9 +535,9 @@ function PlanScreen({
         method: 'POST',
         body: JSON.stringify({ allocations: payload }),
       });
-      Alert.alert('Зачувано', 'Вашиот инвестициски план е ажуриран во базата!');
+      notify('Зачувано', 'Вашиот инвестициски план е ажуриран во базата!');
     } catch (err: any) {
-      Alert.alert('Грешка при зачувување', err?.message || 'Планот не успеа да се синхронизира со серверот.');
+      notify('Грешка при зачувување', err?.message || 'Планот не успеа да се синхронизира со серверот.');
     } finally {
       setSaving(false);
     }
@@ -774,6 +816,10 @@ function ProfileScreen({
 // СТИЛОВИ (DARK FINTECH ТЕМА)
 // ==========================================
 const styles = StyleSheet.create({
+  appOuter: { flex: 1, backgroundColor: '#020617', alignItems: 'center' },
+  appInner: { flex: 1, width: '100%' },
+  webAppContainer: { maxWidth: 520, borderLeftWidth: 1, borderRightWidth: 1, borderColor: '#1E293B' },
+  webFrame: { maxWidth: 460, width: '100%', alignSelf: 'center' },
   screen: { flex: 1, backgroundColor: '#020617' },
   scrollContent: { padding: 20, paddingBottom: 40 },
   loginContainer: { flex: 1, backgroundColor: '#020617', justifyContent: 'center', padding: 24 },
