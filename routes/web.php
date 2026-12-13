@@ -33,3 +33,7 @@ Route::post('/contact', function (Request $request) {
 
     return back()->with('success', 'Thank you! Your inquiry has been received. We will contact you shortly.');
 })->name('contact.submit');
+
+Route::post('/inquiry', function (Request $request) {
+    return back()->with('inquiry_success', 'Thank you! Your inquiry has been received. We will contact you shortly.');
+})->name('inquiries.store');

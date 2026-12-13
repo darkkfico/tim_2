@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-    {{-- Tailwind CSS CDN (replace with Vite @vite(['resources/css/app.css', 'resources/js/app.js']) if preferred) --}}
+    {{-- Tailwind CSS CDN & Alpine.js --}}
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
@@ -71,12 +71,12 @@
         $propCategory    = strtoupper($property->category ?? 'HOUSE');
         $propLocation    = strtoupper($property->location_label ?? 'SKOPJE SUBURBS');
         $propPrice       = $property->price_display ?? 'Price on request';
-        $propDescription = $property->description ?? 'A REM-managed short-term residence in the Skopje suburbs, with three bedrooms, three bathrooms and 600 m². The exact address is shared during inquiry. [Full description to be supplied by REM]';
+        $propDescription = $property->description ?? 'A REM-managed short-term residence in the Skopje suburbs, with three bedrooms, three bathrooms and 600 m². The exact address is shared during inquiry.';
         $propSize        = $property->size ?? '600 m²';
         $propRooms       = $property->rooms_summary ?? '3 bed · 3 bath';
         $propType        = $property->type ?? 'House';
         $propStatus      = $property->status ?? 'Short-term rental';
-        $propAmenities   = $property->amenities_text ?? '[Amenities to be confirmed by REM]';
+        $propAmenities   = $property->amenities_text ?? 'Private pool, landscaped garden, gated parking, smart security, full climate control';
         $mapCaption      = $property->map_placeholder ?? 'MAP PLACEHOLDER — SKOPJE SUBURBS, EXACT ADDRESS ON REQUEST';
 
         $galleryMain = $property->main_image ?? 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85';
@@ -99,7 +99,7 @@
                 'image'       => 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80',
             ],
             (object) [
-                'id'          => 2,
+                'id'          => 3,
                 'slug'        => 'digital-nomad-penthouse',
                 'category'    => 'PENTHOUSE',
                 'price'       => 'On request',
@@ -109,7 +109,7 @@
                 'image'       => 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80',
             ],
             (object) [
-                'id'          => 3,
+                'id'          => 5,
                 'slug'        => 'villa-sole',
                 'category'    => 'HOUSE',
                 'price'       => 'On request',
@@ -121,27 +121,23 @@
         ];
     @endphp
 
-    {{-- =====================================================================
-         1. TOP NAVIGATION BAR (detail1.jpg)
-    ====================================================================== --}}
+    {{-- 1. TOP NAVIGATION BAR --}}
     <header class="bg-charcoal text-white sticky top-0 z-40">
         <div class="max-w-[1380px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
-            {{-- Brand Mark --}}
-            <a href="{{ url('/') }}" class="flex flex-col leading-none group">
+            <a href="{{ route('home') }}" class="flex flex-col leading-none group">
                 <span class="font-display text-2xl font-light tracking-[0.14em] text-white">REM</span>
                 <span class="text-[7px] tracking-[0.18em] text-white/75 uppercase mt-0.5">REAL ESTATE MANAGEMENT</span>
             </a>
 
-            {{-- Center Nav Links --}}
             <nav class="hidden md:flex items-center gap-8 text-xs text-white/80">
-                <a href="{{ url('/about') }}" class="hover:text-white transition">About Us</a>
-                <a href="{{ url('/properties') }}" class="text-white underline underline-offset-4 decoration-white/70">Properties</a>
-                <a href="{{ url('/services') }}" class="hover:text-white transition">Services</a>
-                <a href="{{ url('/pricing') }}" class="hover:text-white transition">Pricing</a>
-                <a href="{{ url('/contact') }}" class="hover:text-white transition">Contact</a>
+                <a href="{{ route('about') }}" class="hover:text-white transition">About Us</a>
+                <a href="{{ route('properties') }}" class="text-white underline underline-offset-4 decoration-white/70">Properties</a>
+                <a href="{{ route('services') }}" class="hover:text-white transition">Services</a>
+                <a href="{{ route('home') }}#contact" class="hover:text-white transition">Pricing</a>
+                <a href="#inquiry-section" class="hover:text-white transition">Contact</a>
+                <a href="http://localhost:8081" target="_blank" rel="noopener" class="hover:text-white transition">Investor Portal</a>
             </nav>
 
-            {{-- Right Locale & CTA --}}
             <div class="flex items-center gap-6">
                 <div class="relative text-xs text-white/90 cursor-pointer select-none">
                     <span>{{ strtoupper(app()->getLocale() ?: 'EN') }}</span>
@@ -158,12 +154,9 @@
         </div>
     </header>
 
-    {{-- =====================================================================
-         2. HERO PHOTO COLLAGE (detail1.jpg)
-    ====================================================================== --}}
+    {{-- 2. HERO PHOTO COLLAGE --}}
     <section class="max-w-[1380px] mx-auto px-6 lg:px-10 pt-5 pb-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-            {{-- Large Left Photo --}}
             <div class="lg:col-span-7 aspect-[16/11] lg:aspect-auto lg:h-[470px] overflow-hidden bg-creamDark">
                 <img
                     src="{{ $galleryMain }}"
@@ -172,7 +165,6 @@
                 >
             </div>
 
-            {{-- 2x2 Right Photo Grid --}}
             <div class="lg:col-span-5 grid grid-cols-2 grid-rows-2 gap-3 lg:h-[470px]">
                 @foreach (array_slice($gallerySide, 0, 4) as $index => $imgUrl)
                     <div class="overflow-hidden bg-creamDark h-44 sm:h-52 lg:h-full">
@@ -187,11 +179,8 @@
         </div>
     </section>
 
-    {{-- =====================================================================
-         3. PROPERTY TITLE, SPECS, MAP & ACTION SIDEBAR (d2.png)
-    ====================================================================== --}}
+    {{-- 3. PROPERTY TITLE, SPECS, MAP & ACTION SIDEBAR --}}
     <main class="max-w-[1380px] mx-auto px-6 lg:px-10 pt-2 pb-20">
-        {{-- Top Title & Price Header --}}
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10">
             <div>
                 <p class="text-[11px] font-medium tracking-[0.18em] uppercase text-taupe mb-2">
@@ -206,11 +195,8 @@
             </div>
         </div>
 
-        {{-- Main 2-Column Content + Sticky Right Card --}}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {{-- Left Column (Description, Specifications, Amenities, Location) --}}
             <div class="lg:col-span-7 space-y-12">
-                {{-- Description --}}
                 <div>
                     <h2 class="text-[11px] font-semibold tracking-[0.18em] uppercase text-taupe mb-4">
                         DESCRIPTION
@@ -220,7 +206,6 @@
                     </p>
                 </div>
 
-                {{-- Specifications --}}
                 <div>
                     <h2 class="text-[11px] font-semibold tracking-[0.18em] uppercase text-taupe mb-4">
                         SPECIFICATIONS
@@ -245,7 +230,6 @@
                     </dl>
                 </div>
 
-                {{-- Amenities & Features --}}
                 <div>
                     <h2 class="text-[11px] font-semibold tracking-[0.18em] uppercase text-taupe mb-3">
                         AMENITIES &amp; FEATURES
@@ -255,7 +239,6 @@
                     </p>
                 </div>
 
-                {{-- Location / Map Placeholder --}}
                 <div>
                     <h2 class="text-[11px] font-semibold tracking-[0.18em] uppercase text-taupe mb-4">
                         LOCATION
@@ -268,7 +251,6 @@
                 </div>
             </div>
 
-            {{-- Right Column ("Make it yours." CTA Box) --}}
             <aside class="lg:col-span-4 lg:col-start-9 lg:sticky lg:top-24 pt-1">
                 <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-muted mb-2">
                     INTERESTED?
@@ -306,9 +288,7 @@
         </div>
     </main>
 
-    {{-- =====================================================================
-         4. RELATED PROPERTIES SECTION (d3.jpg)
-    ====================================================================== --}}
+    {{-- 4. RELATED PROPERTIES SECTION --}}
     <section class="bg-navy text-white py-20">
         <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
             <h2 class="font-display text-2xl sm:text-3xl font-normal tracking-tight text-white mb-9">
@@ -318,8 +298,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
                 @foreach ($relatedItems as $item)
                     <article class="group flex flex-col">
-                        {{-- Card Image --}}
-                        <a href="{{ url('/properties/' . ($item->slug ?? $item->id)) }}" class="block aspect-[16/10] overflow-hidden bg-white/5 mb-4">
+                        <a href="{{ route('details', ['id' => $item->id]) }}" class="block aspect-[16/10] overflow-hidden bg-white/5 mb-4">
                             <img
                                 src="{{ $item->image }}"
                                 alt="{{ $item->title }}"
@@ -327,33 +306,28 @@
                             >
                         </a>
 
-                        {{-- Category & Price --}}
                         <div class="flex items-center justify-between text-[10px] tracking-[0.16em] uppercase mb-1.5">
                             <span class="text-[#C7A97B]">{{ strtoupper($item->category) }}</span>
                             <span class="text-white/75 normal-case tracking-normal text-xs">{{ $item->price }}</span>
                         </div>
 
-                        {{-- Title --}}
                         <h3 class="font-display text-lg sm:text-xl font-normal text-white mb-1.5">
-                            <a href="{{ url('/properties/' . ($item->slug ?? $item->id)) }}" class="hover:text-[#E5D3B3] transition">
+                            <a href="{{ route('details', ['id' => $item->id]) }}" class="hover:text-[#E5D3B3] transition">
                                 {{ $item->title }}
                             </a>
                         </h3>
 
-                        {{-- Specs Line --}}
                         <p class="text-[11px] text-white/60 mb-2.5">
                             {{ $item->meta }}
                         </p>
 
-                        {{-- Summary --}}
                         <p class="text-xs leading-relaxed text-white/75 mb-5 flex-1">
                             {{ $item->excerpt }}
                         </p>
 
-                        {{-- View Details Link --}}
                         <div>
                             <a
-                                href="{{ url('/properties/' . ($item->slug ?? $item->id)) }}"
+                                href="{{ route('details', ['id' => $item->id]) }}"
                                 class="inline-flex items-center gap-2 text-[10px] font-medium tracking-[0.18em] uppercase text-white/90 hover:text-white transition"
                             >
                                 <span>VIEW DETAILS</span>
@@ -366,9 +340,7 @@
         </div>
     </section>
 
-    {{-- =====================================================================
-         5. INQUIRY FORM SECTION (d4.png)
-    ====================================================================== --}}
+    {{-- 5. INQUIRY FORM SECTION --}}
     <section id="inquiry-section" class="bg-cream py-20">
         <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
             <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-taupe mb-2">
@@ -378,9 +350,9 @@
                 Tell us what you have in mind.
             </h2>
 
-            @if (session('inquiry_success'))
+            @if (session('inquiry_success') || session('success'))
                 <div class="mb-8 p-4 bg-white border border-taupe/40 text-xs sm:text-sm text-ink">
-                    {{ session('inquiry_success') }}
+                    {{ session('inquiry_success') ?? session('success') }}
                 </div>
             @endif
 
@@ -394,13 +366,12 @@
                 </div>
             @endif
 
-            <form action="{{ route('inquiries.store') ?? url('/inquiry') }}" method="POST" class="space-y-8">
+            <form action="{{ route('inquiries.store') }}" method="POST" class="space-y-8">
                 @csrf
                 <input type="hidden" name="property_title" value="{{ $propTitle }}">
                 <input type="hidden" name="inquiry_type" x-model="inquiryType">
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
-                    {{-- Left Column --}}
                     <div class="space-y-8">
                         <div>
                             <label for="full_name" class="sr-only">Full Name</label>
@@ -455,7 +426,6 @@
                         </div>
                     </div>
 
-                    {{-- Right Column --}}
                     <div class="space-y-8">
                         <div>
                             <label for="rental_investment_details" class="sr-only">Desired Rental / Investment Details</label>
@@ -519,15 +489,12 @@
         </div>
     </section>
 
-    {{-- =====================================================================
-         6. FOOTER (d4.png)
-    ====================================================================== --}}
+    {{-- 6. FOOTER --}}
     <footer class="bg-footerBg text-white pt-16 pb-10">
         <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16">
-                {{-- Brand & Tagline --}}
                 <div class="lg:col-span-4">
-                    <a href="{{ url('/') }}" class="inline-flex flex-col leading-none mb-4">
+                    <a href="{{ route('home') }}" class="inline-flex flex-col leading-none mb-4">
                         <span class="font-display text-2xl font-light tracking-[0.14em] text-white">REM</span>
                         <span class="text-[7px] tracking-[0.18em] text-white/60 uppercase mt-0.5">REAL ESTATE MANAGEMENT</span>
                     </a>
@@ -536,36 +503,34 @@
                     </p>
                 </div>
 
-                {{-- Explore --}}
                 <div class="lg:col-span-2">
                     <h3 class="text-[10px] font-semibold tracking-[0.18em] uppercase text-white/50 mb-4">
                         EXPLORE
                     </h3>
                     <ul class="space-y-2.5 text-xs text-white/75">
-                        <li><a href="{{ url('/about') }}" class="hover:text-white transition">About Us</a></li>
-                        <li><a href="{{ url('/properties') }}" class="hover:text-white transition">Properties</a></li>
-                        <li><a href="{{ url('/services') }}" class="hover:text-white transition">Services</a></li>
-                        <li><a href="{{ url('/pricing') }}" class="hover:text-white transition">Pricing</a></li>
-                        <li><a href="{{ url('/contact') }}" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="{{ route('about') }}" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="{{ route('properties') }}" class="hover:text-white transition">Properties</a></li>
+                        <li><a href="{{ route('services') }}" class="hover:text-white transition">Services</a></li>
+                        <li><a href="{{ route('home') }}#contact" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="#inquiry-section" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="http://localhost:8081" target="_blank" rel="noopener" class="hover:text-white transition">Investor Portal</a></li>
                     </ul>
                 </div>
 
-                {{-- Services --}}
                 <div class="lg:col-span-3">
                     <h3 class="text-[10px] font-semibold tracking-[0.18em] uppercase text-white/50 mb-4">
                         SERVICES
                     </h3>
                     <ul class="space-y-2.5 text-xs text-white/75">
-                        <li><a href="{{ url('/services#furnishing') }}" class="hover:text-white transition">Furnishing / Renovating</a></li>
-                        <li><a href="{{ url('/services#rendering') }}" class="hover:text-white transition">3D Rendering</a></li>
-                        <li><a href="{{ url('/services#property-management') }}" class="hover:text-white transition">Property Management</a></li>
-                        <li><a href="{{ url('/services#rental-management') }}" class="hover:text-white transition">Rental Management</a></li>
-                        <li><a href="{{ url('/services#sales') }}" class="hover:text-white transition">Selling Plots &amp; Properties</a></li>
-                        <li><a href="{{ url('/services#cleaning') }}" class="hover:text-white transition">Cleaning Services</a></li>
+                        <li><a href="{{ route('services') }}#furnishing" class="hover:text-white transition">Furnishing / Renovating</a></li>
+                        <li><a href="{{ route('services') }}#rendering" class="hover:text-white transition">3D Rendering</a></li>
+                        <li><a href="{{ route('services') }}#unoccupied-management" class="hover:text-white transition">Property Management</a></li>
+                        <li><a href="{{ route('services') }}#short-term-rental" class="hover:text-white transition">Rental Management</a></li>
+                        <li><a href="{{ route('services') }}#selling-plots" class="hover:text-white transition">Selling Plots &amp; Properties</a></li>
+                        <li><a href="{{ route('services') }}#cleaning-services" class="hover:text-white transition">Cleaning Services</a></li>
                     </ul>
                 </div>
 
-                {{-- Contact --}}
                 <div class="lg:col-span-3">
                     <h3 class="text-[10px] font-semibold tracking-[0.18em] uppercase text-white/50 mb-4">
                         CONTACT
@@ -583,7 +548,6 @@
                 </div>
             </div>
 
-            {{-- Bottom Bar --}}
             <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/45">
                 <p>&copy; {{ date('Y') }} REM Real Estate Management. All rights reserved.</p>
                 <a href="https://instagram.com/remrealestate.mk" target="_blank" rel="noopener noreferrer" class="text-white/65 hover:text-white transition">

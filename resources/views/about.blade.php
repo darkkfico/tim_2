@@ -119,12 +119,12 @@
             <h2 class="rem-about-values-heading">What we hold ourselves to.</h2>
 
             <div class="rem-about-values-grid">
-                @foreach ($valuesList as$value)
-                    <article class="rem-about-value-card" data-reveal>
-                        <h3 class="rem-about-value-title">{{ $value['title'] }}</h3>
-                        <p class="rem-about-value-desc">{{ $value['description'] }}</p>
-                    </article>
-                @endforeach
+               @foreach ($valuesList as $value)
+    <article class="rem-about-value-card" data-reveal>
+        <h3 class="rem-about-value-title">{{ $value['title'] }}</h3>
+        <p class="rem-about-value-desc">{{ $value['description'] }}</p>
+    </article>
+@endforeach
             </div>
         </div>
     </section>

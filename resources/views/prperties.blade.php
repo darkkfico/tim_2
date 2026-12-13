@@ -1,14 +1,14 @@
 @php
     $properties = [
-        ['type' => 'Apartment', 'title' => 'Renovated Imperial Suite', 'place' => 'Skopje', 'region' => 'Skopje', 'size' => 110, 'beds' => 3, 'img' => 'imperial-suite.jpg', 'text' => 'Managed by REM. City center views; exact address on request.'],
-        ['type' => 'House', 'title' => 'Villa All Seasons Residence', 'place' => 'Skopje Suburbs', 'region' => 'Skopje', 'size' => 600, 'beds' => 3, 'img' => 'villa-all-seasons.jpg', 'text' => 'Managed by REM. Exact address shared on inquiry.'],
-        ['type' => 'Penthouse', 'title' => 'Digital Nomad Penthouse', 'place' => 'Skopje', 'region' => 'Skopje', 'size' => 250, 'beds' => 5, 'img' => 'nomad-penthouse.jpg', 'text' => 'Managed by REM. A full penthouse with 4 bathrooms.'],
-        ['type' => 'Apartment', 'title' => 'Duplex Loft Center Skyline', 'place' => 'Skopje Center', 'region' => 'Skopje', 'size' => 90, 'beds' => 3, 'img' => 'duplex-loft.jpg', 'text' => 'Managed by REM. Exact address on request.'],
-        ['type' => 'House', 'title' => 'Villa Sole', 'place' => 'Kvarner Bay, Croatia', 'region' => 'Kvarner Bay, Croatia', 'size' => 280, 'beds' => 3, 'img' => 'villa-sole.jpg', 'text' => 'Managed by REM. An architectural coastal house.'],
-        ['type' => 'House', 'title' => 'Villa Infinity', 'place' => 'Kvarner Bay, Croatia', 'region' => 'Kvarner Bay, Croatia', 'size' => 320, 'beds' => 4, 'img' => 'villa-infinity.jpg', 'text' => 'Managed by REM. Gated oceanfront panorama.'],
-        ['type' => 'Apartment', 'title' => 'Charming Boutique Apartment', 'place' => 'Skopje Center', 'region' => 'Skopje', 'size' => 70, 'beds' => 2, 'img' => 'boutique-apartment.jpg', 'text' => 'Managed by REM. Exact address on request.'],
-        ['type' => 'Apartment', 'title' => 'Modern Business Suite Diamond', 'place' => 'Skopje', 'region' => 'Skopje', 'size' => 60, 'beds' => 2, 'img' => 'business-suite.jpg', 'text' => 'Managed by REM. Exact address on request.'],
-        ['type' => 'Penthouse', 'title' => 'The Presidential Suite', 'place' => 'Skopje', 'region' => 'Skopje', 'size' => 103, 'beds' => 3, 'img' => 'presidential-suite.jpg', 'text' => 'Managed by REM. Exact address on request.'],
+        ['id' => 1, 'type' => 'Apartment', 'title' => 'Renovated Imperial Suite', 'place' => 'Skopje', 'region' => 'Skopje', 'size' => 110, 'beds' => 3, 'img' => 'imperial-suite.jpg', 'text' => 'Managed by REM. City center views; exact address on request.'],
+        ['id' => 2, 'type' => 'House', 'title' => 'Villa All Seasons Residence', 'place' => 'Skopje Suburbs', 'region' => 'Skopje', 'size' => 600, 'beds' => 3, 'img' => 'villa-all-seasons.jpg', 'text' => 'Managed by REM. Exact address shared on inquiry.'],
+        ['id' => 3, 'type' => 'Penthouse', 'title' => 'Digital Nomad Penthouse', 'place' => 'Skopje', 'region' => 'Skopje', 'size' => 250, 'beds' => 5, 'img' => 'nomad-penthouse.jpg', 'text' => 'Managed by REM. A full penthouse with 4 bathrooms.'],
+        ['id' => 4, 'type' => 'Apartment', 'title' => 'Duplex Loft Center Skyline', 'place' => 'Skopje Center', 'region' => 'Skopje', 'size' => 90, 'beds' => 3, 'img' => 'duplex-loft.jpg', 'text' => 'Managed by REM. Exact address on request.'],
+        ['id' => 5, 'type' => 'House', 'title' => 'Villa Sole', 'place' => 'Kvarner Bay, Croatia', 'region' => 'Kvarner Bay, Croatia', 'size' => 280, 'beds' => 3, 'img' => 'villa-sole.jpg', 'text' => 'Managed by REM. An architectural coastal house.'],
+        ['id' => 6, 'type' => 'House', 'title' => 'Villa Infinity', 'place' => 'Kvarner Bay, Croatia', 'region' => 'Kvarner Bay, Croatia', 'size' => 320, 'beds' => 4, 'img' => 'villa-infinity.jpg', 'text' => 'Managed by REM. Gated oceanfront panorama.'],
+        ['id' => 7, 'type' => 'Apartment', 'title' => 'Charming Boutique Apartment', 'place' => 'Skopje Center', 'region' => 'Skopje', 'size' => 70, 'beds' => 2, 'img' => 'boutique-apartment.jpg', 'text' => 'Managed by REM. Exact address on request.'],
+        ['id' => 8, 'type' => 'Apartment', 'title' => 'Modern Business Suite Diamond', 'place' => 'Skopje', 'region' => 'Skopje', 'size' => 60, 'beds' => 2, 'img' => 'business-suite.jpg', 'text' => 'Managed by REM. Exact address on request.'],
+        ['id' => 9, 'type' => 'Penthouse', 'title' => 'The Presidential Suite', 'place' => 'Skopje', 'region' => 'Skopje', 'size' => 103, 'beds' => 3, 'img' => 'presidential-suite.jpg', 'text' => 'Managed by REM. Exact address on request.'],
     ];
 @endphp
 <!DOCTYPE html>
@@ -17,14 +17,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Properties | REM Real Estate Management</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
     <link rel="stylesheet" href="{{ asset('css/properties.css') }}">
 </head>
 <body>
 
 {{-- HEADER --}}
 <header class="header is-solid" id="header">
-    <a href="{{ url('/') }}" class="logo" aria-label="REM Real Estate Management">
+    <a href="{{ route('home') }}" class="logo" aria-label="REM Real Estate Management">
         <span class="logo__mark">REM</span>
         <span class="logo__sub">Real Estate Management</span>
     </a>
@@ -34,11 +34,12 @@
     </button>
 
     <nav class="nav" id="nav">
-        <a href="{{ url('/') }}#about">About Us</a>
-        <a href="{{ url('/properties') }}" aria-current="page" class="is-active">Properties</a>
-        <a href="{{ url('/') }}#services">Services</a>
-        <a href="{{ url('/') }}#contact">Pricing</a>
-        <a href="{{ url('/') }}#contact">Contact</a>
+        <a href="{{ route('about') }}">About Us</a>
+        <a href="{{ route('properties') }}" aria-current="page" class="is-active">Properties</a>
+        <a href="{{ route('services') }}">Services</a>
+        <a href="{{ route('home') }}#contact">Pricing</a>
+        <a href="{{ route('home') }}#contact">Contact</a>
+        <a href="http://localhost:8081" target="_blank" rel="noopener">Investor Portal</a>
     </nav>
 
     <div class="header__right">
@@ -49,7 +50,7 @@
                 <li><a href="?lang=mk">MK</a></li>
             </ul>
         </div>
-        <a href="{{ url('/') }}#contact" class="btn btn--solid btn--sm">Inquire now</a>
+        <a href="{{ route('home') }}#contact" class="btn btn--solid btn--sm">Inquire now</a>
     </div>
 </header>
 
@@ -164,7 +165,7 @@
                     <h3>{{ $p['title'] }}</h3>
                     <p class="property__facts">{{ $p['place'] }} · {{ $p['size'] }} m² · {{ $p['beds'] }} bedrooms</p>
                     <p class="property__text">{{ $p['text'] }}</p>
-                    <a href="#" class="card__link">View details →</a>
+                    <a href="{{ route('details', ['id' => $p['id']]) }}" class="card__link">View details →</a>
                 </article>
             @endforeach
         </div>
@@ -185,7 +186,7 @@
         </div>
         <aside class="private__panel">
             <p class="private__label">Tell us what you need</p>
-            <a href="{{ url('/') }}#contact" class="btn">Inquire now</a>
+            <a href="{{ route('home') }}#contact" class="btn">Inquire now</a>
             <hr>
             <p class="private__small">Prefer to talk?</p>
             <a href="tel:+38970886624" class="private__phone">+389 70 886 624</a>
@@ -205,23 +206,24 @@
         <div>
             <h4>Explore</h4>
             <ul>
-                <li><a href="{{ url('/') }}#about">About Us</a></li>
-                <li><a href="{{ url('/properties') }}">Properties</a></li>
-                <li><a href="{{ url('/') }}#services">Services</a></li>
-                <li><a href="{{ url('/') }}#contact">Pricing</a></li>
-                <li><a href="{{ url('/') }}#contact">Contact</a></li>
+                <li><a href="{{ route('about') }}">About Us</a></li>
+                <li><a href="{{ route('properties') }}">Properties</a></li>
+                <li><a href="{{ route('services') }}">Services</a></li>
+                <li><a href="{{ route('home') }}#contact">Pricing</a></li>
+                <li><a href="{{ route('home') }}#contact">Contact</a></li>
+                <li><a href="http://localhost:8081" target="_blank" rel="noopener">Investor Portal</a></li>
             </ul>
         </div>
 
         <div>
             <h4>Services</h4>
             <ul>
-                <li><a href="{{ url('/') }}#services">Furnishing / Renovating</a></li>
-                <li><a href="{{ url('/') }}#services">3D Rendering</a></li>
-                <li><a href="{{ url('/') }}#services">Property Management</a></li>
-                <li><a href="{{ url('/') }}#services">Rental Management</a></li>
-                <li><a href="{{ url('/') }}#services">Selling Plots &amp; Properties</a></li>
-                <li><a href="{{ url('/') }}#services">Cleaning Services</a></li>
+                <li><a href="{{ route('services') }}">Furnishing / Renovating</a></li>
+                <li><a href="{{ route('services') }}">3D Rendering</a></li>
+                <li><a href="{{ route('services') }}">Property Management</a></li>
+                <li><a href="{{ route('services') }}">Rental Management</a></li>
+                <li><a href="{{ route('services') }}">Selling Plots &amp; Properties</a></li>
+                <li><a href="{{ route('services') }}">Cleaning Services</a></li>
             </ul>
         </div>
 
@@ -242,7 +244,8 @@
     </div>
 </footer>
 
-<script src="{{ asset('js/script.js') }}"></script>
+<script src="{{ asset('js/home.js') }}"></script>
 <script src="{{ asset('js/properties.js') }}"></script>
+<script src="{{ asset('js/pscript.js') }}"></script>
 </body>
 </html>

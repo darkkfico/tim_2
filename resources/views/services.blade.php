@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
     {{-- Custom REM Services CSS --}}
-    <link rel="stylesheet" href="{{ asset('css/services-details.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/services.css') }}">
 </head>
 <body class="rem-body">
 
@@ -93,7 +93,7 @@
     @endphp
 
     {{-- =====================================================================
-         1. HEADER + HERO SECTION (s1.jpg)
+1. HEADER + HERO SECTION
     ====================================================================== --}}
     <section class="rem-hero">
         <div class="rem-hero-overlay"></div>
@@ -101,17 +101,18 @@
         {{-- Top Navigation Bar --}}
         <header class="rem-navbar">
             <div class="rem-container rem-nav-inner">
-                <a href="{{ url('/') }}" class="rem-logo" aria-label="REM Real Estate Management">
+                <a href="{{ route('home') }}" class="rem-logo" aria-label="REM Real Estate Management">
                     <span class="rem-logo-main">REM</span>
                     <span class="rem-logo-sub">REAL ESTATE MANAGEMENT</span>
                 </a>
 
                 <nav class="rem-nav-links" id="remNavLinks">
-                    <a href="{{ url('/about') }}" class="rem-nav-link">About Us</a>
-                    <a href="{{ url('/properties') }}" class="rem-nav-link">Properties</a>
-                    <a href="{{ url('/services') }}" class="rem-nav-link is-active">Services</a>
-                    <a href="{{ url('/pricing') }}" class="rem-nav-link">Pricing</a>
-                    <a href="{{ url('/contact') }}" class="rem-nav-link">Contact</a>
+                    <a href="{{ route('about') }}" class="rem-nav-link">About Us</a>
+                    <a href="{{ route('properties') }}" class="rem-nav-link">Properties</a>
+                    <a href="{{ route('services') }}" class="rem-nav-link is-active">Services</a>
+                    <a href="{{ route('home') }}#contact" class="rem-nav-link">Pricing</a>
+                    <a href="{{ route('home') }}#contact" class="rem-nav-link">Contact</a>
+                    <a href="http://localhost:8081" target="_blank" rel="noopener" class="rem-nav-link">Investor Portal</a>
                 </nav>
 
                 <div class="rem-nav-actions">
@@ -151,7 +152,7 @@
     </section>
 
     {{-- =====================================================================
-         2. SERVICES 3x3 GRID (s1.jpg, s2.jpg, s3.jpg)
+2. SERVICES 3x3 GRID
     ====================================================================== --}}
     <main class="rem-services-section">
         <div class="rem-container">
@@ -191,7 +192,7 @@
     </main>
 
     {{-- =====================================================================
-         3. PERSONAL GUIDANCE CTA BANNER (s3.jpg)
+3. PERSONAL GUIDANCE CTA BANNER
     ====================================================================== --}}
     <section class="rem-guidance-banner">
         <div class="rem-guidance-overlay"></div>
@@ -233,14 +234,14 @@
     </section>
 
     {{-- =====================================================================
-         4. FOOTER (s3.jpg)
+4. FOOTER
     ====================================================================== --}}
     <footer class="rem-footer">
         <div class="rem-container">
             <div class="rem-footer-grid">
                 {{-- Brand --}}
                 <div class="rem-footer-brand">
-                    <a href="{{ url('/') }}" class="rem-logo">
+                    <a href="{{ route('home') }}" class="rem-logo">
                         <span class="rem-logo-main">REM</span>
                         <span class="rem-logo-sub">REAL ESTATE MANAGEMENT</span>
                     </a>
@@ -253,11 +254,12 @@
                 <div>
                     <h3 class="rem-footer-heading">EXPLORE</h3>
                     <ul class="rem-footer-list">
-                        <li><a href="{{ url('/about') }}">About Us</a></li>
-                        <li><a href="{{ url('/properties') }}">Properties</a></li>
-                        <li><a href="{{ url('/services') }}">Services</a></li>
-                        <li><a href="{{ url('/pricing') }}">Pricing</a></li>
-                        <li><a href="{{ url('/contact') }}">Contact</a></li>
+                        <li><a href="{{ route('about') }}">About Us</a></li>
+                        <li><a href="{{ route('properties') }}">Properties</a></li>
+                        <li><a href="{{ route('services') }}">Services</a></li>
+                        <li><a href="{{ route('home') }}#contact">Pricing</a></li>
+                        <li><a href="{{ route('home') }}#contact">Contact</a></li>
+                        <li><a href="http://localhost:8081" target="_blank" rel="noopener">Investor Portal</a></li>
                     </ul>
                 </div>
 
@@ -294,7 +296,7 @@
     </footer>
 
     {{-- =====================================================================
-         5. INTERACTIVE MODALS (Service Details & Quick Inquiry)
+5. INTERACTIVE MODALS (Service Details & Quick Inquiry)
     ====================================================================== --}}
     {{-- Service Details Modal --}}
     <div class="rem-modal" id="remServiceModal" aria-hidden="true" role="dialog">
@@ -350,6 +352,6 @@
     </div>
 
     {{-- Custom REM Services JavaScript --}}
-    <script src="{{ asset('js/services-details.js') }}"></script>
+    <script src="{{ asset('js/services.js') }}"></script>
 </body>
 </html>
