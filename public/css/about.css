@@ -1,0 +1,744 @@
+/* ==========================================================================
+   REM Real Estate Management — About Us Page (about.blade.php)
+   ========================================================================== */
+
+:root {
+    --rem-cream: #FAF6EE;
+    --rem-dark-section: #0B0D11;
+    --rem-footer-bg: #0D0F12;
+    --rem-taupe: #9C8A6E;
+    --rem-gold-accent: #C79A3B;
+    --rem-charcoal: #39424B;
+    --rem-charcoal-dark: #2B3239;
+    --rem-ink: #121417;
+    --rem-muted: #6E7278;
+    --rem-line-light: #D8D2C7;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.rem-about-body {
+    margin: 0;
+    background-color: var(--rem-cream);
+    color: var(--rem-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.rem-about-container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   1. Header & Hero (about1.jpg)
+   -------------------------------------------------------------------------- */
+.rem-about-hero {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center 45%;
+    color: #FFFFFF;
+}
+
+.rem-about-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 24, 29, 0.88) 0%,
+        rgba(24, 30, 36, 0.65) 50%,
+        rgba(20, 24, 28, 0.78) 100%
+    );
+    pointer-events: none;
+}
+
+.rem-about-navbar {
+    position: relative;
+    z-index: 20;
+    padding: 1.25rem 0;
+}
+
+.rem-about-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.rem-about-logo {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.rem-about-logo-main {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    color: #FFFFFF;
+}
+
+.rem-about-logo-sub {
+    font-size: 0.43rem;
+    letter-spacing: 0.18em;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+}
+
+.rem-about-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.1rem;
+}
+
+.rem-about-nav-link {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.2s ease;
+    padding-bottom: 0.2rem;
+}
+
+.rem-about-nav-link:hover,
+.rem-about-nav-link.is-active {
+    color: #FFFFFF;
+}
+
+.rem-about-nav-link.is-active {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.rem-about-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.rem-about-lang {
+    position: relative;
+}
+
+.rem-about-lang-btn {
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+}
+
+.rem-about-caret {
+    font-size: 0.6rem;
+}
+
+.rem-about-lang-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    min-width: 140px;
+    background: #1B2026;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem 0;
+    display: none;
+    z-index: 30;
+}
+
+.rem-about-lang-menu.is-open {
+    display: block;
+}
+
+.rem-about-lang-menu button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.75rem;
+    padding: 0.5rem 0.9rem;
+}
+
+.rem-about-lang-menu button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+}
+
+.rem-about-btn-glass {
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.35rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rem-about-btn-glass:hover {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.rem-about-btn-glass--full {
+    width: 100%;
+    text-align: center;
+}
+
+.rem-about-mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: 0;
+    padding: 4px;
+}
+
+.rem-about-mobile-toggle span {
+    width: 22px;
+    height: 1.5px;
+    background: #FFFFFF;
+}
+
+.rem-about-hero-content {
+    position: relative;
+    z-index: 10;
+    padding-top: 2.5rem;
+    padding-bottom: 4.5rem;
+}
+
+.rem-about-eyebrow {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rem-taupe);
+    margin: 0 0 0.85rem;
+}
+
+.rem-about-eyebrow--light {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.rem-about-eyebrow--gold {
+    color: var(--rem-gold-accent);
+}
+
+.rem-about-eyebrow--line {
+    position: relative;
+    padding-bottom: 0.85rem;
+}
+
+.rem-about-eyebrow--line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 24px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.rem-about-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4vw, 3.15rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 490px;
+    margin: 0 0 1.15rem;
+}
+
+.rem-about-hero-subtitle {
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 450px;
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Our Values Section (about1.jpg)
+   -------------------------------------------------------------------------- */
+.rem-about-values {
+    padding: 5.5rem 0 6rem;
+    background-color: var(--rem-cream);
+}
+
+.rem-about-values-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--rem-ink);
+    margin: 0 0 3.5rem;
+}
+
+.rem-about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.25rem;
+}
+
+.rem-about-value-card {
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid var(--rem-line-light);
+}
+
+.rem-about-value-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--rem-ink);
+    margin: 0 0 0.75rem;
+}
+
+.rem-about-value-desc {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--rem-muted);
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Our Mission Section (a2.png)
+   -------------------------------------------------------------------------- */
+.rem-about-mission {
+    background-color: var(--rem-dark-section);
+    color: #FFFFFF;
+    padding: 5.5rem 0;
+}
+
+.rem-about-mission-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 4.5rem;
+    align-items: center;
+}
+
+.rem-about-mission-media {
+    width: 100%;
+    aspect-ratio: 4 / 4.35;
+    overflow: hidden;
+    background-color: #161A20;
+}
+
+.rem-about-mission-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rem-about-mission-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.85rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 420px;
+    margin: 0 0 2.5rem;
+}
+
+.rem-about-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 1.55rem;
+}
+
+.rem-about-pillar-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0 0 0.35rem;
+}
+
+.rem-about-pillar-text {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.62);
+    max-width: 470px;
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Consultation CTA Banner (a3.jpg)
+   -------------------------------------------------------------------------- */
+.rem-about-cta-banner {
+    position: relative;
+    background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    color: #FFFFFF;
+    padding: 5.5rem 0;
+}
+
+.rem-about-cta-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(17, 25, 36, 0.86) 0%,
+        rgba(22, 32, 46, 0.74) 55%,
+        rgba(17, 25, 36, 0.84) 100%
+    );
+}
+
+.rem-about-cta-inner {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+.rem-about-cta-left {
+    max-width: 470px;
+}
+
+.rem-about-cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.3vw, 2.65rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0.5rem 0 1rem;
+}
+
+.rem-about-cta-text {
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 0 0 1.65rem;
+}
+
+.rem-about-cta-bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.35rem;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.rem-about-cta-bullets li::before {
+    content: '• ';
+    color: #C7A97B;
+    margin-right: 0.25rem;
+}
+
+.rem-about-cta-card {
+    width: 100%;
+    max-width: 300px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 2.15rem 1.85rem;
+}
+
+.rem-about-cta-card-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0 0 1.15rem;
+}
+
+.rem-about-cta-phone-wrap {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.rem-about-cta-phone-hint {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.rem-about-cta-phone {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   5. Footer (a3.jpg)
+   -------------------------------------------------------------------------- */
+.rem-about-footer {
+    background-color: var(--rem-footer-bg);
+    color: #FFFFFF;
+    padding: 4.5rem 0 2.5rem;
+}
+
+.rem-about-footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr 1.1fr;
+    gap: 2.5rem;
+    padding-bottom: 4rem;
+}
+
+.rem-about-footer-tagline {
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.62);
+    max-width: 265px;
+    margin: 1.15rem 0 0;
+}
+
+.rem-about-footer-heading {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 0 1.1rem;
+}
+
+.rem-about-footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.rem-about-footer-list a:hover {
+    color: #FFFFFF;
+}
+
+.rem-about-footer-bottom {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.rem-about-footer-bottom a {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+/* --------------------------------------------------------------------------
+   6. Modal & Subtle Reveal
+   -------------------------------------------------------------------------- */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.rem-about-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+}
+
+.rem-about-modal.is-open {
+    display: flex;
+}
+
+.rem-about-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 13, 17, 0.74);
+    backdrop-filter: blur(4px);
+}
+
+.rem-about-modal-box {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 520px;
+    background: var(--rem-cream);
+    color: var(--rem-ink);
+    padding: 2.25rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.rem-about-modal-close {
+    position: absolute;
+    top: 0.85rem;
+    right: 1rem;
+    background: transparent;
+    border: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--rem-muted);
+}
+
+.rem-about-modal-title {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 400;
+    margin: 0 0 1.25rem;
+}
+
+.rem-about-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.rem-about-input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #C5BFB4;
+    padding: 0.6rem 0;
+    font-size: 0.84rem;
+    color: var(--rem-ink);
+}
+
+.rem-about-input:focus {
+    outline: none;
+    border-bottom-color: var(--rem-charcoal);
+}
+
+.rem-about-btn-solid {
+    background: var(--rem-charcoal);
+    color: #FFFFFF;
+    border: 0;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.5rem;
+}
+
+.rem-about-btn-solid:hover {
+    background: var(--rem-charcoal-dark);
+}
+
+.rem-about-form-feedback {
+    font-size: 0.78rem;
+    color: var(--rem-taupe);
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .rem-about-values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rem-about-mission-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .rem-about-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .rem-about-container {
+        padding: 0 1.35rem;
+    }
+
+    .rem-about-mobile-toggle {
+        display: flex;
+    }
+
+    .rem-about-nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #181D23;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.25rem 1.5rem;
+        gap: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .rem-about-nav-links.is-open {
+        display: flex;
+    }
+
+    .rem-about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rem-about-cta-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .rem-about-cta-card {
+        max-width: 100%;
+    }
+
+    .rem-about-footer-grid {
+        grid-template-columns: 1fr;
+    }
+}

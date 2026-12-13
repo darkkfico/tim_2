@@ -1,0 +1,61 @@
+/* Основни бои и променливи за REM страницата */
+:root {
+    --rem-cream: #FAF6EE;
+    --rem-cream-dark: #E6E0D6;
+    --rem-taupe: #9C8A6E;
+    --rem-charcoal: #39424B;
+    --rem-charcoal-hover: #2B3239;
+    --rem-navy: #0D1B34;
+    --rem-footer-bg: #0D0F12;
+    --rem-ink: #111315;
+    --rem-muted: #6E7278;
+    --rem-border-line: #C9C3B8;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--rem-cream);
+    color: var(--rem-ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Подвлечени инпути за формата за прашања (Inquiry form) */
+.underline-input {
+    width: 100%;
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rem-border-line);
+    border-radius: 0;
+    padding: 0.625rem 0;
+    font-size: 0.875rem;
+    color: var(--rem-ink);
+    transition: border-color 0.2s ease;
+}
+
+.underline-input::placeholder {
+    color: #7C7A75;
+}
+
+.underline-input:focus {
+    outline: none;
+    box-shadow: none;
+    border-bottom-color: var(--rem-charcoal);
+}
+
+/* Нежен hover ефект на сликите во галеријата и поврзаните имоти */
+.property-img-zoom {
+    transition: transform 0.5s ease;
+}
+
+.property-img-zoom:hover,
+.group:hover .property-img-zoom {
+    transform: scale(1.03);
+}

@@ -1,4 +1,3 @@
-
 @php
     $services = [
         ['title' => 'Furnishing / Renovating', 'img' => 'furnishing.jpg', 'text' => 'Full furnishing or renovating, coordinated from design direction to delivery.'],
@@ -19,29 +18,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>REM Real Estate Management | Skopje</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 </head>
 <body>
- 
+
 {{-- HEADER --}}
 <header class="header" id="header">
-    <a href="#top" class="logo" aria-label="REM Real Estate Management">
+    <a href="{{ route('home') }}" class="logo" aria-label="REM Real Estate Management">
         <span class="logo__mark">REM</span>
         <span class="logo__sub">Real Estate Management</span>
     </a>
- 
+
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span>
     </button>
- 
+
     <nav class="nav" id="nav">
-        <a href="#about">About Us</a>
-        <a href="#services">Properties</a>
-        <a href="#services">Services</a>
+        <a href="{{ route('about') }}">About Us</a>
+        <a href="{{ route('properties') }}">Properties</a>
+        <a href="{{ route('services') }}">Services</a>
         <a href="#contact">Pricing</a>
         <a href="#contact">Contact</a>
+        <a href="http://localhost:8081" target="_blank" rel="noopener">Investor Portal</a>
     </nav>
- 
+
     <div class="header__right">
         <div class="lang" id="lang">
             <button class="lang__btn" aria-haspopup="true" aria-expanded="false">EN <i>▾</i></button>
@@ -53,9 +53,9 @@
         <a href="#contact" class="btn btn--solid btn--sm">Inquire now</a>
     </div>
 </header>
- 
+
 <main id="top">
- 
+
     {{-- HERO --}}
     <section class="hero" style="--img: url('{{ asset('images/hero.jpg') }}')">
         <div class="hero__inner">
@@ -63,12 +63,12 @@
             <h1>Property care, end to end.</h1>
             <p class="hero__text">Trusted property management for owners, investors, and growing portfolios in Skopje and the surrounding region.</p>
             <div class="hero__actions">
-                <a href="#services" class="btn">Explore properties</a>
-                <a href="#about" class="btn">Discover REM</a>
+                <a href="{{ route('properties') }}" class="btn">Explore properties</a>
+                <a href="{{ route('about') }}" class="btn">Discover REM</a>
             </div>
         </div>
     </section>
- 
+
     {{-- ABOUT --}}
     <section class="about" id="about">
         <div class="about__image">
@@ -78,36 +78,36 @@
             <p class="eyebrow">About REM</p>
             <h2>A quieter way to own property.</h2>
             <p>From the first walk-through to long-term operation, REM handles every stage so your property runs the way it should. Diaspora-friendly, with remote onboarding for owners abroad.</p>
-            <a href="#contact" class="btn">Discover REM</a>
+            <a href="{{ route('about') }}" class="btn">Discover REM</a>
         </div>
     </section>
- 
+
     {{-- SERVICES --}}
     <section class="services" id="services">
         <p class="eyebrow">Services</p>
         <h2>Nine ways we look after your property.</h2>
- 
+
         <div class="slider">
             <button class="slider__arrow slider__arrow--prev" id="prev" aria-label="Previous services">←</button>
- 
+
             <div class="slider__track" id="track">
                 @foreach ($services as $service)
                     <article class="card">
                         <img src="{{ asset('images/services/' . $service['img']) }}" alt="{{ $service['title'] }}" loading="lazy">
                         <h3>{{ $service['title'] }}</h3>
                         <p>{{ $service['text'] }}</p>
-                        <a href="#contact" class="card__link">Explore service →</a>
+                        <a href="{{ route('services') }}" class="card__link">Explore service →</a>
                     </article>
                 @endforeach
             </div>
- 
+
             <button class="slider__arrow slider__arrow--next" id="next" aria-label="Next services">→</button>
         </div>
     </section>
- 
+
     {{-- CONTACT --}}
     <section class="contact-banner" style="--img: url('{{ asset('images/contact-office.jpg') }}')" role="img" aria-label="Office with a view over the city at dusk"></section>
- 
+
     <section class="contact" id="contact">
         <div class="contact__left">
             <p class="eyebrow eyebrow--gold">Contact</p>
@@ -115,32 +115,32 @@
             <p class="contact__lead">Tell us what you need. We reply with a clear next step.</p>
             <img src="{{ asset('images/contact-villa.jpg') }}" alt="Modern villa with a pool at sunset" loading="lazy">
         </div>
- 
-        <form class="form" id="contactForm" method="POST" action="{{ url('/contact') }}" novalidate>
+
+        <form class="form" id="contactForm" method="POST" action="{{ route('contact.submit') }}" novalidate>
             @csrf
- 
+
             @if (session('success'))
                 <p class="form__notice form__notice--ok">{{ session('success') }}</p>
             @endif
- 
+
             <label class="field">
                 <span>Full Name</span>
                 <input type="text" name="name" value="{{ old('name') }}" required>
                 @error('name') <small class="field__error">{{ $message }}</small> @enderror
             </label>
- 
+
             <label class="field">
                 <span>Email Address</span>
                 <input type="email" name="email" value="{{ old('email') }}" required>
                 @error('email') <small class="field__error">{{ $message }}</small> @enderror
             </label>
- 
+
             <label class="field">
                 <span>Phone Number</span>
                 <input type="tel" name="phone" value="{{ old('phone') }}">
                 @error('phone') <small class="field__error">{{ $message }}</small> @enderror
             </label>
- 
+
             <label class="field field--select">
                 <span>Subject / Inquiry Type</span>
                 <select name="subject" required>
@@ -151,18 +151,18 @@
                 </select>
                 @error('subject') <small class="field__error">{{ $message }}</small> @enderror
             </label>
- 
+
             <label class="field">
                 <span>Message</span>
                 <textarea name="message" rows="2" required>{{ old('message') }}</textarea>
                 @error('message') <small class="field__error">{{ $message }}</small> @enderror
             </label>
- 
+
             <button type="submit" class="btn btn--solid">Submit inquiry</button>
         </form>
     </section>
 </main>
- 
+
 {{-- FOOTER --}}
 <footer class="footer">
     <div class="footer__grid">
@@ -171,30 +171,31 @@
             <span class="logo__sub">Real Estate Management</span>
             <p>Trusted property management for owners, investors, and growing portfolios in Skopje and the surrounding region.</p>
         </div>
- 
+
         <div>
             <h4>Explore</h4>
             <ul>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#services">Properties</a></li>
-                <li><a href="#services">Services</a></li>
+                <li><a href="{{ route('about') }}">About Us</a></li>
+                <li><a href="{{ route('properties') }}">Properties</a></li>
+                <li><a href="{{ route('services') }}">Services</a></li>
                 <li><a href="#contact">Pricing</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li><a href="http://localhost:8081" target="_blank" rel="noopener">Investor Portal</a></li>
             </ul>
         </div>
- 
+
         <div>
             <h4>Services</h4>
             <ul>
-                <li><a href="#services">Furnishing / Renovating</a></li>
-                <li><a href="#services">3D Rendering</a></li>
-                <li><a href="#services">Property Management</a></li>
-                <li><a href="#services">Rental Management</a></li>
-                <li><a href="#services">Selling Plots &amp; Properties</a></li>
-                <li><a href="#services">Cleaning Services</a></li>
+                <li><a href="{{ route('services') }}">Furnishing / Renovating</a></li>
+                <li><a href="{{ route('services') }}">3D Rendering</a></li>
+                <li><a href="{{ route('services') }}">Property Management</a></li>
+                <li><a href="{{ route('services') }}">Rental Management</a></li>
+                <li><a href="{{ route('services') }}">Selling Plots &amp; Properties</a></li>
+                <li><a href="{{ route('services') }}">Cleaning Services</a></li>
             </ul>
         </div>
- 
+
         <div>
             <h4>Contact</h4>
             <ul>
@@ -205,13 +206,13 @@
             </ul>
         </div>
     </div>
- 
+
     <div class="footer__bottom">
         <small>© {{ date('Y') }} REM Real Estate Management. All rights reserved.</small>
         <a href="https://instagram.com/remrealestate.mk" target="_blank" rel="noopener">Instagram</a>
     </div>
 </footer>
- 
-<script src="{{ asset('js/script.js') }}"></script>
+
+<script src="{{ asset('js/home.js') }}"></script>
 </body>
 </html>

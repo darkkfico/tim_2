@@ -1,17 +1,35 @@
 <?php
 
-use App\Http\Controllers\Api\InvestorApiController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/login', [InvestorApiController::class, 'login']);
-
-Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/dashboard', [InvestorApiController::class, 'dashboard']);
-    Route::post('/plans', [InvestorApiController::class, 'savePlan']);
-    Route::patch('/profile/preferences', [InvestorApiController::class, 'updatePreferences']);
-}); // <--- ТУКА ЗАВРШУВА АПЛИКАЦИЈАТА ЗА ТЕЛЕФОН
-
-// ТВОИТЕ ВЕБ СТРАНИ ГИ ПИШУВАШ ОВДЕ ДОЛУ (НАДВОР ОД ГРУПАТА):
 Route::get('/', function () {
-    return view('welcome');
-})->name('pocetna');    
+    return view('home');
+})->name('home');
+
+Route::get('/about', function () {
+    return view('about');
+})->name('about');
+
+Route::get('/properties', function () {
+    return view('prperties');
+})->name('properties');
+
+Route::get('/services', function () {
+    return view('services');
+})->name('services');
+
+Route::get('/details/{id?}', function ($id = null) {
+    return view('details', ['id' => $id]);
+})->name('details');
+
+Route::post('/contact', function (Request $request) {
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|max:255',
+        'subject' => 'required|string|max:255',
+        'message' => 'required|string',
+    ]);
+
+    return back()->with('success', 'Thank you! Your inquiry has been received. We will contact you shortly.');
+})->name('contact.submit');
