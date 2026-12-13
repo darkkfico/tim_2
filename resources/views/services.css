@@ -1,0 +1,763 @@
+/* ==========================================================================
+   REM Real Estate Management — Services Page (details.blade.php)
+   ========================================================================== */
+
+:root {
+    --rem-cream: #FAF6EE;
+    --rem-cream-card: #EFECE6;
+    --rem-taupe: #9C8A6E;
+    --rem-charcoal: #39424B;
+    --rem-charcoal-dark: #2B3239;
+    --rem-footer-bg: #0D0F12;
+    --rem-ink: #141618;
+    --rem-muted: #6C7075;
+    --rem-border: #D8D2C7;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.rem-body {
+    margin: 0;
+    background-color: var(--rem-cream);
+    color: var(--rem-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.rem-container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   1. Hero & Header (s1.jpg)
+   -------------------------------------------------------------------------- */
+.rem-hero {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-image: url('https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center 42%;
+    color: #FFFFFF;
+}
+
+.rem-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(22, 26, 31, 0.88) 0%,
+        rgba(24, 28, 33, 0.68) 45%,
+        rgba(22, 25, 29, 0.74) 100%
+    );
+    pointer-events: none;
+}
+
+.rem-navbar {
+    position: relative;
+    z-index: 20;
+    padding: 1.25rem 0;
+}
+
+.rem-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.rem-logo {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.rem-logo-main {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    color: #FFFFFF;
+}
+
+.rem-logo-sub {
+    font-size: 0.43rem;
+    letter-spacing: 0.18em;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+}
+
+.rem-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.1rem;
+}
+
+.rem-nav-link {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.2s ease;
+    padding-bottom: 0.2rem;
+}
+
+.rem-nav-link:hover,
+.rem-nav-link.is-active {
+    color: #FFFFFF;
+}
+
+.rem-nav-link.is-active {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.rem-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+/* Language Switcher */
+.rem-lang-dropdown {
+    position: relative;
+}
+
+.rem-lang-btn {
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+}
+
+.rem-caret {
+    font-size: 0.6rem;
+}
+
+.rem-lang-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    min-width: 140px;
+    background: #1C2127;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem 0;
+    display: none;
+    z-index: 30;
+}
+
+.rem-lang-menu.is-open {
+    display: block;
+}
+
+.rem-lang-menu button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.75rem;
+    padding: 0.5rem 0.9rem;
+}
+
+.rem-lang-menu button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+}
+
+/* Frosted Glass Button */
+.rem-btn-glass {
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.35rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rem-btn-glass:hover {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.rem-btn-glass--full {
+    width: 100%;
+    text-align: center;
+}
+
+.rem-mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: 0;
+    padding: 4px;
+}
+
+.rem-mobile-toggle span {
+    width: 22px;
+    height: 1.5px;
+    background: #FFFFFF;
+}
+
+/* Hero Copy */
+.rem-hero-content {
+    position: relative;
+    z-index: 10;
+    padding-top: 2.5rem;
+    padding-bottom: 4.5rem;
+}
+
+.rem-eyebrow {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rem-taupe);
+    margin: 0 0 0.9rem;
+}
+
+.rem-eyebrow--light {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.rem-eyebrow--line {
+    position: relative;
+    padding-bottom: 0.85rem;
+}
+
+.rem-eyebrow--line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 24px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.rem-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4vw, 3.15rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 470px;
+    margin: 0 0 1.15rem;
+}
+
+.rem-hero-subtitle {
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 450px;
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. 3x3 Services Grid (s1.jpg, s2.jpg, s3.jpg)
+   -------------------------------------------------------------------------- */
+.rem-services-section {
+    padding: 5.5rem 0 6.5rem;
+}
+
+.rem-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2.25rem;
+    row-gap: 4.25rem;
+}
+
+.rem-service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.rem-service-img-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 4.35;
+    overflow: hidden;
+    background-color: var(--rem-cream-card);
+    margin-bottom: 1.45rem;
+}
+
+.rem-service-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+}
+
+.rem-service-card:hover .rem-service-img {
+    transform: scale(1.03);
+}
+
+.rem-service-title {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--rem-ink);
+    margin: 0 0 0.65rem;
+}
+
+.rem-service-desc {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--rem-muted);
+    margin: 0 0 1.25rem;
+    flex: 1;
+}
+
+.rem-learn-more-btn {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rem-taupe);
+    transition: color 0.2s ease;
+}
+
+.rem-learn-more-btn .rem-arrow {
+    transition: transform 0.2s ease;
+}
+
+.rem-learn-more-btn:hover {
+    color: var(--rem-ink);
+}
+
+.rem-learn-more-btn:hover .rem-arrow {
+    transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   3. Personal Guidance CTA Banner (s3.jpg)
+   -------------------------------------------------------------------------- */
+.rem-guidance-banner {
+    position: relative;
+    background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    color: #FFFFFF;
+    padding: 5.5rem 0;
+}
+
+.rem-guidance-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(17, 25, 36, 0.88) 0%,
+        rgba(22, 32, 46, 0.78) 55%,
+        rgba(17, 25, 36, 0.84) 100%
+    );
+}
+
+.rem-guidance-inner {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+.rem-guidance-left {
+    max-width: 470px;
+}
+
+.rem-guidance-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.3vw, 2.65rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0.5rem 0 1rem;
+}
+
+.rem-guidance-text {
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0 0 1.65rem;
+}
+
+.rem-guidance-bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.35rem;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.rem-guidance-bullets li::before {
+    content: '• ';
+    color: #C7A97B;
+    margin-right: 0.25rem;
+}
+
+/* Frosted Right Box */
+.rem-guidance-card {
+    width: 100%;
+    max-width: 300px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 2.15rem 1.85rem;
+}
+
+.rem-guidance-card-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+    margin: 0 0 1.15rem;
+}
+
+.rem-guidance-phone-wrap {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.rem-guidance-phone-hint {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.rem-guidance-phone {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: #FFFFFF;
+    transition: opacity 0.2s ease;
+}
+
+.rem-guidance-phone:hover {
+    opacity: 0.82;
+}
+
+/* --------------------------------------------------------------------------
+   4. Footer (s3.jpg)
+   -------------------------------------------------------------------------- */
+.rem-footer {
+    background-color: var(--rem-footer-bg);
+    color: #FFFFFF;
+    padding: 4.5rem 0 2.5rem;
+}
+
+.rem-footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr 1.1fr;
+    gap: 2.5rem;
+    padding-bottom: 4rem;
+}
+
+.rem-footer-tagline {
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.62);
+    max-width: 265px;
+    margin: 1.15rem 0 0;
+}
+
+.rem-footer-heading {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 0 1.1rem;
+}
+
+.rem-footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.rem-footer-list a:hover {
+    color: #FFFFFF;
+}
+
+.rem-footer-bottom {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.rem-footer-bottom a {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+.rem-footer-bottom a:hover {
+    color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   5. Modals & Form Controls
+   -------------------------------------------------------------------------- */
+.rem-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+}
+
+.rem-modal.is-open {
+    display: flex;
+}
+
+.rem-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 15, 18, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.rem-modal-box {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 720px;
+    background: var(--rem-cream);
+    color: var(--rem-ink);
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.rem-modal-box--form {
+    max-width: 520px;
+    grid-template-columns: 1fr;
+}
+
+.rem-modal-close {
+    position: absolute;
+    top: 0.85rem;
+    right: 1rem;
+    background: transparent;
+    border: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--rem-muted);
+    z-index: 5;
+}
+
+.rem-modal-close:hover {
+    color: var(--rem-ink);
+}
+
+.rem-modal-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rem-modal-content {
+    padding: 2.25rem;
+}
+
+.rem-modal-title {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 400;
+    margin: 0 0 0.85rem;
+}
+
+.rem-modal-details {
+    font-size: 0.84rem;
+    color: var(--rem-muted);
+    margin: 0 0 1.15rem;
+}
+
+.rem-modal-deliverables {
+    margin: 0 0 1.65rem;
+    padding-left: 1.1rem;
+    font-size: 0.8rem;
+    color: var(--rem-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.rem-btn-solid {
+    background: var(--rem-charcoal);
+    color: #FFFFFF;
+    border: 0;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.rem-btn-solid:hover {
+    background: var(--rem-charcoal-dark);
+}
+
+.rem-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.rem-input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #C5BFB4;
+    padding: 0.6rem 0;
+    font-size: 0.84rem;
+    color: var(--rem-ink);
+    font-family: inherit;
+}
+
+.rem-input:focus {
+    outline: none;
+    border-bottom-color: var(--rem-charcoal);
+}
+
+.rem-form-feedback {
+    font-size: 0.78rem;
+    color: var(--rem-taupe);
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .rem-services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rem-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .rem-container {
+        padding: 0 1.35rem;
+    }
+
+    .rem-mobile-toggle {
+        display: flex;
+    }
+
+    .rem-nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #1A1F25;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.25rem 1.5rem;
+        gap: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .rem-nav-links.is-open {
+        display: flex;
+    }
+
+    .rem-services-grid {
+        grid-template-columns: 1fr;
+        row-gap: 3rem;
+    }
+
+    .rem-guidance-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .rem-guidance-card {
+        max-width: 100%;
+    }
+
+    .rem-modal-box {
+        grid-template-columns: 1fr;
+    }
+
+    .rem-modal-img-wrap {
+        height: 200px;
+    }
+
+    .rem-footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
